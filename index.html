@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дашборд бонусов ГЗ</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d8dee8;
+      --panel: #ffffff;
+      --bg: #f5f7fb;
+      --blue: #2364aa;
+      --green: #2a9d8f;
+      --orange: #f4a261;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    header {
+      padding: 24px 32px 18px;
+      background: #18324f;
+      color: #fff;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; font-weight: 700; }
+    header p { margin: 0; color: #d9e7f7; }
+    main { padding: 24px 32px 36px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+    }
+    .card { padding: 14px 16px; min-height: 112px; }
+    .card span { display: block; color: var(--muted); font-size: 13px; }
+    .card strong { display: block; margin-top: 12px; font-size: 24px; line-height: 1.1; }
+    .card small { display: block; margin-top: 7px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr .9fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .panel { padding: 16px; margin-bottom: 16px; overflow: hidden; }
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    .legend { display: flex; gap: 18px; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .axis { font-size: 12px; fill: #667085; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #344054; background: #eef3f8; font-weight: 700; }
+    td.num { text-align: right; white-space: nowrap; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 0 0 9px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #fff3e8;
+      color: #8a4b0f;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 1180px) {
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      header, main { padding-left: 16px; padding-right: 16px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Дашборд эффективности бонусов по государственным закупкам</h1>
+    <p>Период: январь-май. Источник: расчетные Excel-файлы и сводные ведомости.</p>
+  </header>
+  <main>
+    <div class="cards"><section class='card'><span>Сумма договоров</span><strong>110 786 262 497</strong><small>тенге</small></section><section class='card'><span>Сумма бонусов</span><strong>132 152 241</strong><small>тенге</small></section><section class='card'><span>Бонусная нагрузка</span><strong>0.12</strong><small>%</small></section><section class='card'><span>Эффективность бонуса</span><strong>838.32</strong><small>тенге договора на 1 тенге бонуса</small></section><section class='card'><span>Сотрудников</span><strong>34</strong><small>человек</small></section><section class='card'><span>Подразделений</span><strong>7</strong><small>единиц</small></section></div>
+    <div class="grid">
+      <section class="panel">
+        <h2>Динамика по месяцам</h2>
+        <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Договоры</span><span><i class="dot" style="background:var(--green)"></i>Бонусы</span></div>
+        
+    <svg viewBox="0 0 760 260" role="img" aria-label="Динамика договоров и бонусов">
+      <line x1="54" y1="28.0" x2="736" y2="28.0" stroke="#d8dee8" stroke-width="1"/><line x1="54" y1="75.0" x2="736" y2="75.0" stroke="#d8dee8" stroke-width="1"/><line x1="54" y1="122.0" x2="736" y2="122.0" stroke="#d8dee8" stroke-width="1"/><line x1="54" y1="169.0" x2="736" y2="169.0" stroke="#d8dee8" stroke-width="1"/><line x1="54" y1="216.0" x2="736" y2="216.0" stroke="#d8dee8" stroke-width="1"/>
+      <polyline points="54.0,216.0 224.5,61.2 395.0,33.8 565.5,28.0 736.0,209.4" fill="none" stroke="#2364aa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="54.0,215.7 224.5,215.8 395.0,215.9 565.5,216.0 736.0,216.0" fill="none" stroke="#2a9d8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54.0" y="246" text-anchor="middle" class="axis">Январь</text><text x="224.5" y="246" text-anchor="middle" class="axis">Февраль</text><text x="395.0" y="246" text-anchor="middle" class="axis">Март</text><text x="565.5" y="246" text-anchor="middle" class="axis">Апрель</text><text x="736.0" y="246" text-anchor="middle" class="axis">Май</text>
+    </svg>
+    
+      </section>
+      <section class="panel">
+        <h2>Топ сотрудников по бонусам</h2>
+        <svg viewBox="0 0 760 300" role="img" aria-label="Топ сотрудников по бонусам"><text x="208" y="40.0" text-anchor="end" class="axis">Айтимов Рустем Русланович</text><rect x="220" y="24.0" width="510.0" height="24.0" rx="4" fill="#f4a261"/><text x="738.0" y="40.0" class="axis">9 182 197</text><text x="208" y="72.0" text-anchor="end" class="axis">Байдаулетов Багдат Жамалханович</text><rect x="220" y="56.0" width="450.6" height="24.0" rx="4" fill="#f4a261"/><text x="678.6" y="72.0" class="axis">8 113 549</text><text x="208" y="104.0" text-anchor="end" class="axis">Байжігіт Ғазиз Даниярбекұлы</text><rect x="220" y="88.0" width="450.6" height="24.0" rx="4" fill="#f4a261"/><text x="678.6" y="104.0" class="axis">8 113 549</text><text x="208" y="136.0" text-anchor="end" class="axis">Кусаинова Жанна Амангельдиновна</text><rect x="220" y="120.0" width="370.2" height="24.0" rx="4" fill="#f4a261"/><text x="598.2" y="136.0" class="axis">6 666 092</text><text x="208" y="168.0" text-anchor="end" class="axis">Сатыбалдиев Айдар Талгатович</text><rect x="220" y="152.0" width="302.7" height="24.0" rx="4" fill="#f4a261"/><text x="530.7" y="168.0" class="axis">5 450 701</text><text x="208" y="200.0" text-anchor="end" class="axis">Игазиев Рустем Кенжегалиевич</text><rect x="220" y="184.0" width="274.1" height="24.0" rx="4" fill="#f4a261"/><text x="502.1" y="200.0" class="axis">4 935 293</text><text x="208" y="232.0" text-anchor="end" class="axis">Мұқанов Дәурен Әсетұлы</text><rect x="220" y="216.0" width="252.0" height="24.0" rx="4" fill="#f4a261"/><text x="480.0" y="232.0" class="axis">4 536 259</text><text x="208" y="264.0" text-anchor="end" class="axis">Сейдалиева Акерке</text><rect x="220" y="248.0" width="250.5" height="24.0" rx="4" fill="#f4a261"/><text x="478.5" y="264.0" class="axis">4 510 943</text></svg>
+      </section>
+      <section class="panel">
+        <h2>Месячная аналитика</h2>
+        <table><thead><tr><th>Месяц</th><th>Договоры</th><th>Бонусы</th><th>Нагрузка, %</th></tr></thead><tbody><tr><td>Январь</td><td class='num'>0.00</td><td class='num'>59 311 871.97</td><td class='num'>н/д</td></tr><tr><td>Февраль</td><td class='num'>32 259 489 985.71</td><td class='num'>51 484 242.59</td><td class='num'>0.16</td></tr><tr><td>Март</td><td class='num'>37 966 774 423.37</td><td class='num'>13 894 862.28</td><td class='num'>0.04</td></tr><tr><td>Апрель</td><td class='num'>39 185 995 806.35</td><td class='num'>4 515 156.10</td><td class='num'>0.01</td></tr><tr><td>Май</td><td class='num'>1 374 002 281.25</td><td class='num'>2 946 108.22</td><td class='num'>0.21</td></tr></tbody></table>
+      </section>
+      <section class="panel">
+        <h2>Подразделения</h2>
+        <table><thead><tr><th>Подразделение</th><th>Бонусы</th><th>Сотрудники</th></tr></thead><tbody><tr><td>Алматинский</td><td class='num'>7 798 096.38</td><td class='num'>3.00</td></tr><tr><td>Жетисуйский</td><td class='num'>6 818 419.68</td><td class='num'>2.00</td></tr><tr><td>Восточный</td><td class='num'>15 956 311.72</td><td class='num'>4.00</td></tr><tr><td>Западный</td><td class='num'>15 294 802.45</td><td class='num'>6.00</td></tr><tr><td>Северный</td><td class='num'>18 488 451.55</td><td class='num'>6.00</td></tr><tr><td>Центральный</td><td class='num'>35 397 245.99</td><td class='num'>7.00</td></tr><tr><td>Южный</td><td class='num'>32 398 913.38</td><td class='num'>6.00</td></tr></tbody></table>
+      </section>
+      <section class="panel">
+        <h2>Выводы и рекомендации</h2>
+        <span class="badge">Найдено записей с потенциальными аномалиями: 390</span>
+        <ul><li>Общая оценка: модель бонусирования требует регулярного контроля через бонусную нагрузку и эффективность бонуса.</li><li>За период обработано договоров/строк: 85,794; сумма договоров: 110,786,262,497; сумма бонусов: 132,152,241.</li><li>Бонусная нагрузка составила 0.12%, эффективность бонуса: 838.32 тенге договоров на 1 тенге бонуса.</li><li>Коэффициенты найдены: рекомендуется отдельно контролировать влияние КТУ/коэффициента на итоговую выплату.</li><li>Выявленные перекосы: Высокая сумма договоров при низком бонусе, Высокий бонус при низкой сумме договоров, Дубли договоров, Подразделение с высокой суммой бонусов и низкой эффективностью выплат, Пустые, нулевые или отрицательные значения в суммах.</li><li>Рекомендуется ввести регулярный показатель &#x27;бонусная нагрузка&#x27; для оценки стоимости мотивации.</li></ul>
+      </section>
+      <section class="panel">
+        <h2>Топ договоров</h2>
+        <table><thead><tr><th>Договор</th><th>Сумма</th><th>Заказчик</th></tr></thead><tbody><tr><td>160440007161/261373/00</td><td class='num'>2 301 295 812.37</td><td>Некоммерческое акционерное общество «Государственная корпорация «Правительство для граждан»</td></tr><tr><td>160440007161/261373/00</td><td class='num'>2 301 295 812.37</td><td>Некоммерческое акционерное общество «Государственная корпорация «Правительство для граждан»</td></tr><tr><td>160440007161/261373/00</td><td class='num'>2 301 295 812.37</td><td>Некоммерческое акционерное общество «Государственная корпорация «Правительство для граждан»</td></tr><tr><td>910640000108/250113/01</td><td class='num'>1 711 722 137.65</td><td>Государственное учреждение &quot;Управление образования Атырауской области&quot;</td></tr><tr><td>910640000108/250113/01</td><td class='num'>1 711 722 137.65</td><td>Государственное учреждение &quot;Управление образования Атырауской области&quot;</td></tr><tr><td>910640000108/250113/01</td><td class='num'>1 711 722 137.65</td><td>Государственное учреждение &quot;Управление образования Атырауской области&quot;</td></tr><tr><td>010640002049/260021/00</td><td class='num'>600 000 000.00</td><td>ГУ &quot;Управление цифровизации, оказания государственных услуг и архивов Туркестанской области&quot;</td></tr><tr><td>010640002049/260021/00</td><td class='num'>600 000 000.00</td><td>ГУ &quot;Управление цифровизации, оказания государственных услуг и архивов Туркестанской области&quot;</td></tr></tbody></table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
